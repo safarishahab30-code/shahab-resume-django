@@ -1,0 +1,167 @@
+{% load static %}
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% if profile %}رزومهٔ {{ profile.name }}{% else %}رزومهٔ شخصی{% endif %}</title>
+    <link rel="stylesheet" href="{% static 'resume/style.css' %}">
+</head>
+<body>
+    <div class="site-wrapper">
+        <!-- نوار بالایی / هدر اصلی -->
+        <header class="hero">
+            <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
+            <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
+
+            <div class="hero-content">
+                <div class="hero-copy">
+                    {% if profile %}
+                        <span class="hero-badge">
+                            <span class="status-dot" aria-hidden="true"></span>
+                            خوش آمدید به صفحهٔ شخصی من
+                        </span>
+
+                        <h1>{{ profile.name }}</h1>
+
+                        {% if profile.title %}
+                            <p class="hero-title">{{ profile.title }}</p>
+                        {% endif %}
+
+                        <div class="hero-actions">
+                            {% if profile.email %}
+                                <a href="mailto:{{ profile.email }}" class="btn btn-primary">
+                                    <span>✉</span> ایمیل مستقیم
+                                </a>
+                            {% endif %}
+
+                            {% if profile.github_url %}
+                                <a href="{{ profile.github_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                                    <span>↗</span> گیت‌هاب
+                                </a>
+                            {% endif %}
+                        </div>
+                    {% else %}
+                        <span class="hero-badge">صفحهٔ رزومهٔ شخصی</span>
+                        <h1>رزومهٔ شخصی</h1>
+                        <p class="hero-title">اطلاعات پروفایل هنوز ثبت نشده است.</p>
+                    {% endif %}
+                </div>
+
+                <div class="hero-visual" aria-hidden="true">
+                    <div class="orbit orbit-1"></div>
+                    <div class="orbit orbit-2"></div>
+                    <img
+                        class="avatar-photo"
+                        src="{% static 'resume/images/shahab.webp' %}"
+                        alt="تصویر پروفایل"
+                    >
+                    <span class="floating-badge badge-code">&lt;/&gt;</span>
+                    <span class="floating-badge badge-star">✦</span>
+                </div>
+            </div>
+
+            <div class="hero-statusbar" aria-hidden="true">
+                <span>یادگیری</span>
+                <span class="bar"></span>
+                <span>توسعه و ساخت</span>
+                <span class="bar"></span>
+                <span>پیشرفت مداوم</span>
+            </div>
+        </header>
+
+        <!-- بخش‌های محتوای اصلی -->
+        <main class="main-content">
+            {% if profile and profile.bio %}
+                <section class="card-section about-section">
+                    <h2>دربارهٔ من</h2>
+                    <div class="section-body">
+                        <p>{{ profile.bio|linebreaks }}</p>
+                    </div>
+                </section>
+            {% endif %}
+
+            <section class="card-section education-section">
+                <h2>تحصیلات</h2>
+                <div class="section-body">
+                    {% for education in educations %}
+                        <article class="timeline-item">
+                            <h3>{{ education.degree }}</h3>
+                            <p class="institution">
+                                {{ education.institution }}
+                                {% if education.period %} — <span>{{ education.period }}</span>{% endif %}
+                            </p>
+                            {% if education.description %}
+                                <p class="desc">{{ education.description|linebreaks }}</p>
+                            {% endif %}
+                        </article>
+                    {% empty %}
+                        <p class="empty-text">هنوز اطلاعاتی برای تحصیلات ثبت نشده است.</p>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <section class="card-section skills-section">
+                <h2>توانایی‌ها و مهارت‌ها</h2>
+                <div class="skills-grid">
+                    {% for skill in skills %}
+                        <article class="skill-card">
+                            <h3>{{ skill.name }}</h3>
+                            {% if skill.level %}
+                                <p>{{ skill.level }}</p>
+                            {% endif %}
+                        </article>
+                    {% empty %}
+                        <p class="empty-text">هنوز مهارتی ثبت نشده است.</p>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <section class="card-section languages-section">
+                <h2>زبان‌ها</h2>
+                <div class="languages-grid">
+                    {% for language in languages %}
+                        <article class="language-card">
+                            <h3>{{ language.name }}</h3>
+                            {% if language.level %}
+                                <span class="lang-level">{{ language.level }}</span>
+                            {% endif %}
+                        </article>
+                    {% empty %}
+                        <p class="empty-text">هنوز زبانی ثبت نشده است.</p>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <section class="card-section projects-section">
+                <h2>پروژه‌ها</h2>
+                <div class="projects-grid">
+                    {% for project in projects %}
+                        <article class="project-card">
+                            <h3>{{ project.name }}</h3>
+                            {% if project.description %}
+                                <p>{{ project.description|linebreaks }}</p>
+                            {% endif %}
+                            {% if project.technologies %}
+                                <p class="tech-stack"><strong>فناوری‌ها:</strong> {{ project.technologies }}</p>
+                            {% endif %}
+                            {% if project.url %}
+                                <a href="{{ project.url }}" target="_blank" rel="noopener noreferrer" class="project-link">
+                                    مشاهدهٔ پروژه ↗
+                                </a>
+                            {% endif %}
+                        </article>
+                    {% empty %}
+                        <p class="empty-text">هنوز پروژه‌ای ثبت نشده است.</p>
+                    {% endfor %}
+                </div>
+            </section>
+        </main>
+
+        <!-- پابرگ -->
+        <footer class="site-footer">
+            <p>© طراحی شده با Django — {% if profile %}{{ profile.name }}{% else %}رزومهٔ شخصی{% endif %}</p>
+        </footer>
+    </div>
+</body>
+</html>
