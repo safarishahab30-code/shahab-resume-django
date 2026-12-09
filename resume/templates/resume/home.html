@@ -101,22 +101,6 @@
                 </div>
             </section>
 
-            <section class="card-section skills-section">
-                <h2>توانایی‌ها و مهارت‌ها</h2>
-                <div class="skills-grid">
-                    {% for skill in skills %}
-                        <article class="skill-card">
-                            <h3>{{ skill.name }}</h3>
-                            {% if skill.level %}
-                                <p>{{ skill.level }}</p>
-                            {% endif %}
-                        </article>
-                    {% empty %}
-                        <p class="empty-text">هنوز مهارتی ثبت نشده است.</p>
-                    {% endfor %}
-                </div>
-            </section>
-
             <section class="card-section languages-section">
                 <h2>مهارت‌های فنی</h2>
                 <div class="languages-grid">
