@@ -100,23 +100,22 @@
                     {% endfor %}
                 </div>
             </section>
-
             <section class="card-section languages-section">
-                <h2>مهارت‌های فنی</h2>
+                <h2>توانایی‌ها</h2>
                 <div class="languages-grid">
-                    {% for language in languages %}
+                    {% for skill in skills %}
                         <article class="language-card">
-                            <h3>{{ language.name }}</h3>
-                            {% if language.level %}
-                                <span class="lang-level">{{ language.level }}</span>
+                            <h3>{{ skill.name }}</h3>
+                            {% if skill.level %}
+                                <span class="lang-level">{{ skill.level }}</span>
                             {% endif %}
                         </article>
                     {% empty %}
-                        <p class="empty-text">هنوز زبانی ثبت نشده است.</p>
+                        <p class="empty-text">هنوز توانایی‌ای ثبت نشده است.</p>
                     {% endfor %}
                 </div>
             </section>
-
+            
             <section class="card-section projects-section">
                 <h2>پروژه‌ها</h2>
                 <div class="projects-grid">
