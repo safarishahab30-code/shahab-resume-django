@@ -1,0 +1,65 @@
+[
+    {
+      "model": "resume.profile",
+      "pk": 1,
+      "fields": {
+        "name": "شهاب صفری",
+        "title": "توسعه‌دهنده پایتون و جنگو",
+        "biography": "برنامه‌نویس علاقه‌مند به معماری نرم‌افزار، جنگو و طراحی سیستم‌های بک‌اند.",
+        "email": "shahab@example.com",
+        "github_url": "https://github.com/shahab"
+      }
+    },
+    {
+      "model": "resume.skill",
+      "pk": 1,
+      "fields": {
+        "name": "Python & Django",
+        "proficiency": 90
+      }
+    },
+    {
+      "model": "resume.skill",
+      "pk": 2,
+      "fields": {
+        "name": "Git & GitHub",
+        "proficiency": 85
+      }
+    },
+    {
+      "model": "resume.skill",
+      "pk": 3,
+      "fields": {
+        "name": "PostgreSQL & SQLite",
+        "proficiency": 80
+      }
+    },
+    {
+      "model": "resume.project",
+      "pk": 1,
+      "fields": {
+        "title": "Inventory Engine",
+        "description": "سیستم مدیریت انبار و موجودی پیشرفته با قابلیت تحلیل داده‌ها.",
+        "url": "https://github.com/shahab/inventory-engine"
+      }
+    },
+    {
+      "model": "resume.project",
+      "pk": 2,
+      "fields": {
+        "title": "Baloot Scraper",
+        "description": "اسکریپت وب‌اسکرپینگ هوشمند برای استخراج و تحلیل داده‌های فروشگاهی.",
+        "url": "https://github.com/shahab/baloot-scraper"
+      }
+    },
+    {
+      "model": "resume.project",
+      "pk": 3,
+      "fields": {
+        "title": "NexusTask",
+        "description": "پلتفرم مدیریت وظایف و تسک‌ها با رابط کاربری مدرن و ساختار جنگو.",
+        "url": "https://github.com/shahab/nexustask"
+      }
+    }
+  ]
+  
