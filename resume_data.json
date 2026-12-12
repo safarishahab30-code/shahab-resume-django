@@ -5,9 +5,19 @@
       "fields": {
         "name": "شهاب صفری",
         "title": "توسعه‌دهنده پایتون و جنگو",
-        "bio": "برنامه‌نویس علاقه‌مند به معماری نرم‌افزار، جنگو و طراحی سیستم‌های بک‌اند.",
+        "bio": "برنامه‌نویس و توسعه‌دهنده بک‌اند با تمرکز بر معماری نرم‌افزار، فریم‌ورک قدرتمند جنگو و طراحی سیستم‌های مقیاس‌پذیر. علاقه‌مند به یادگیری عمیق، بهینه‌سازی کدهای پایتون و پیاده‌سازی سرویس‌های تحت وب استاندارد.",
         "email": "shahab@example.com",
-        "github_url": "https://github.com/shahab"
+        "github_url": "https://github.com/safarishahab30-code"
+      }
+    },
+    {
+      "model": "resume.education",
+      "pk": 1,
+      "fields": {
+        "degree": "کارشناسی مهندسی کامپیوتر / علوم کامپیوتر",
+        "institution": "دانشگاه سراسری",
+        "period": "1400 - 1404",
+        "description": "تمرکز روی مباحث مهندسی نرم‌افزار، ساختمان داده‌ها، الگوریتم‌ها و طراحی پایگاه داده."
       }
     },
     {
@@ -15,7 +25,7 @@
       "pk": 1,
       "fields": {
         "name": "Python & Django",
-        "level": "90%"
+        "level": "پیشرفته (۹۰٪)"
       }
     },
     {
@@ -23,7 +33,7 @@
       "pk": 2,
       "fields": {
         "name": "Git & GitHub",
-        "level": "85%"
+        "level": "مسلط (۸۵٪)"
       }
     },
     {
@@ -31,7 +41,23 @@
       "pk": 3,
       "fields": {
         "name": "PostgreSQL & SQLite",
-        "level": "80%"
+        "level": "خوب (۸۰٪)"
+      }
+    },
+    {
+      "model": "resume.language",
+      "pk": 1,
+      "fields": {
+        "name": "فارسی",
+        "level": "زبان مادری"
+      }
+    },
+    {
+      "model": "resume.language",
+      "pk": 2,
+      "fields": {
+        "name": "انگلیسی",
+        "level": "متوسط (مطالعه مستندات فنی)"
       }
     },
     {
@@ -39,7 +65,7 @@
       "pk": 1,
       "fields": {
         "name": "Inventory Engine",
-        "description": "سیستم مدیریت انبار و موجودی پیشرفته با قابلیت تحلیل داده‌ها.",
+        "description": "سیستم مدیریت انبار و موجودی پیشرفته با قابلیت تحلیل داده‌ها و گزارش‌گیری پویا.",
         "technologies": "Python, Django, PostgreSQL",
         "url": "https://github.com/shahab/inventory-engine"
       }
@@ -49,7 +75,7 @@
       "pk": 2,
       "fields": {
         "name": "Baloot Scraper",
-        "description": "اسکریپت وب‌اسکرپینگ هوشمند برای استخراج و تحلیل داده‌های فروشگاهی.",
+        "description": "اسکریپت وب‌اسکرپینگ هوشمند برای استخراج و تحلیل داده‌های فروشگاهی و پردازش اطلاعات.",
         "technologies": "Python, BeautifulSoup, Requests",
         "url": "https://github.com/shahab/baloot-scraper"
       }
@@ -59,7 +85,7 @@
       "pk": 3,
       "fields": {
         "name": "NexusTask",
-        "description": "پلتفرم مدیریت وظایف و تسک‌ها با رابط کاربری مدرن و ساختار جنگو.",
+        "description": "پلتفرم مدیریت وظایف و تسک‌ها با رابط کاربری مدرن و ساختار کاملاً شی‌گرای جنگو.",
         "technologies": "Django, HTML/CSS, SQLite",
         "url": "https://github.com/shahab/nexustask"
       }
