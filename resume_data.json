@@ -15,7 +15,7 @@
       "pk": 1,
       "fields": {
         "name": "Python & Django",
-        "level": 90
+        "level": "90%"
       }
     },
     {
@@ -23,7 +23,7 @@
       "pk": 2,
       "fields": {
         "name": "Git & GitHub",
-        "proficiency": 85
+        "level": "85%"
       }
     },
     {
@@ -31,15 +31,16 @@
       "pk": 3,
       "fields": {
         "name": "PostgreSQL & SQLite",
-        "proficiency": 80
+        "level": "80%"
       }
     },
     {
       "model": "resume.project",
       "pk": 1,
       "fields": {
-        "title": "Inventory Engine",
+        "name": "Inventory Engine",
         "description": "سیستم مدیریت انبار و موجودی پیشرفته با قابلیت تحلیل داده‌ها.",
+        "technologies": "Python, Django, PostgreSQL",
         "url": "https://github.com/shahab/inventory-engine"
       }
     },
@@ -47,8 +48,9 @@
       "model": "resume.project",
       "pk": 2,
       "fields": {
-        "title": "Baloot Scraper",
+        "name": "Baloot Scraper",
         "description": "اسکریپت وب‌اسکرپینگ هوشمند برای استخراج و تحلیل داده‌های فروشگاهی.",
+        "technologies": "Python, BeautifulSoup, Requests",
         "url": "https://github.com/shahab/baloot-scraper"
       }
     },
@@ -56,8 +58,9 @@
       "model": "resume.project",
       "pk": 3,
       "fields": {
-        "title": "NexusTask",
+        "name": "NexusTask",
         "description": "پلتفرم مدیریت وظایف و تسک‌ها با رابط کاربری مدرن و ساختار جنگو.",
+        "technologies": "Django, HTML/CSS, SQLite",
         "url": "https://github.com/shahab/nexustask"
       }
     }
