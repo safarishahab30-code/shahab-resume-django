@@ -11,17 +11,6 @@
       }
     },
     {
-      "model": "resume.education",
-      "pk": 1,
-      "fields": {
-        "degree": "کارشناسی مهندسی کامپیوتر / علوم کامپیوتر",
-        "institution": "دانشگاه سراسری",
-        "start_date": "1398",
-        "end_date": "1402",
-        "description": "تحصیل در زمینه مبانی کامپیوتر، ساختمان داده‌ها و طراحی الگوریتم."
-      }
-    },
-    {
       "model": "resume.skill",
       "pk": 1,
       "fields": {
