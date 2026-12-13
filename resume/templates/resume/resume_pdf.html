@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        @page {
+            size: A4;
+            margin: 20mm;
+        }
+        body {
+            font-family: Tahoma, Arial, sans-serif;
+            direction: rtl;
+            color: #111827;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        .header {
+            border-bottom: 2px solid #0284c7;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #0369a1;
+            margin: 0 0 5px 0;
+            font-size: 24px;
+        }
+        .title {
+            font-size: 15px;
+            color: #4b5563;
+            margin-bottom: 10px;
+        }
+        .bio {
+            color: #374151;
+            margin-bottom: 15px;
+        }
+        h2 {
+            color: #0f172a;
+            font-size: 16px;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 5px;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        ul {
+            margin: 0;
+            padding-right: 20px;
+        }
+        li {
+            margin-bottom: 6px;
+        }
+        .meta {
+            font-size: 11px;
+            color: #6b7280;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        {% if profile %}
+            <h1>{{ profile.name }}</h1>
+            <div class="title">{{ profile.title }}</div>
+            <div class="bio">{{ profile.bio }}</div>
+            <div class="meta">ایمیل: {{ profile.email }} | گیت‌هاب: {{ profile.github }}</div>
+        {% else %}
+            <h1>رزومه شهاب صفری</h1>
+            <div class="title">توسعه‌دهنده نرم‌افزار</div>
+        {% endif %}
+    </div>
+
+    <div>
+        <h2>تحصیلات</h2>
+        <ul>
+            {% for edu in educations %}
+                <li><strong>{{ edu.degree }}</strong> در رشته {{ edu.field_of_study }} - {{ edu.institution }} ({{ edu.start_year }} تا {{ edu.end_year }})</li>
+            {% empty %}
+                <li>موردی ثبت نشده است.</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div>
+        <h2>مهارت‌های فنی</h2>
+        <ul>
+            {% for skill in skills %}
+                <li><strong>{{ skill.name }}:</strong> {{ skill.description }}</li>
+            {% empty %}
+                <li>موردی ثبت نشده است.</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div>
+        <h2>زبان‌ها</h2>
+        <ul>
+            {% for lang in languages %}
+                <li>{{ lang.name }} - سطح: {{ lang.proficiency }}</li>
+            {% empty %}
+                <li>موردی ثبت نشده است.</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div>
+        <h2>پروژه‌ها</h2>
+        <ul>
+            {% for proj in projects %}
+                <li><strong>{{ proj.title }}:</strong> {{ proj.description }} (<a href="{{ proj.github_url }}">لینک پروژه</a>)</li>
+            {% empty %}
+                <li>موردی ثبت نشده است.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>

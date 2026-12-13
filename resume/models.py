@@ -4,7 +4,7 @@ from django.db import models
 class Profile(models.Model):
     name = models.CharField("نام", max_length=100)
     title = models.CharField("عنوان معرفی", max_length=150, blank=True)
-    bio = models.TextField("بیوگرافی", blank=True)
+    bio= models.TextField("بیوگرافی", blank=True)
     email = models.EmailField("ایمیل", blank=True)
     github_url = models.URLField("لینک گیت‌هاب", blank=True)
 
@@ -14,6 +14,24 @@ class Profile(models.Model):
 
     def __str__(self):
         return self.name
+
+
+class ContactMessage(models.Model):
+    name = models.CharField(max_length=100, verbose_name="نام فرستنده")
+    email = models.EmailField(verbose_name="ایمیل")
+    subject = models.CharField(max_length=200, verbose_name="موضوع")
+    message = models.TextField(verbose_name="متن پیام")
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+        verbose_name="تاریخ ارسال",
+    )
+
+    class Meta:
+        verbose_name = "پیام تماس"
+        verbose_name_plural = "پیام‌های تماس"
+
+    def __str__(self):
+        return f"{self.name} - {self.subject}"
 
 
 class Education(models.Model):

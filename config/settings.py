@@ -25,15 +25,7 @@ SECRET_KEY = os.environ.get(
 )
 
 DEBUG = os.environ.get("DEBUG", "True").strip().lower() == "true"
-
-ALLOWED_HOSTS = [
-    host.strip()
-    for host in os.environ.get(
-        "ALLOWED_HOSTS",
-        "127.0.0.1,localhost",
-    ).split(",")
-    if host.strip()
-]
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost', '.onrender.com']
 
 # در حالت production، بدون کلید محرمانه و میزبان مشخص اجرا نشو.
 if not DEBUG:
