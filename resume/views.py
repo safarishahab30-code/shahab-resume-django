@@ -59,3 +59,29 @@ def resume_pdf_view(request):
         return HttpResponse("خطا در تولید PDF", status=500)
 
     return response
+@csrf_exempt
+@require_POST
+def temporary_admin_setup(request):
+    token = request.headers.get("X-Admin-Setup-Token")
+    expected_token = os.environ.get("ADMIN_SETUP_TOKEN", "*******")
+    
+    if not token or not hmac.compare_digest(token, expected_token):
+        return JsonResponse({"error": "Unauthorized"}, status=401)
+        
+    try:
+        data = json.loads(request.body)
+        username = data.get("username", "shahab_admin")
+        email = data.get("email", "shahabsafari78@gmail.com")
+        password = data.get("password")
+        
+        if not password:
+            return JsonResponse({"error": "Password is required"}, status=400)
+            
+        User = get_user_model()
+        if User.objects.filter(username=username).exists():
+            return JsonResponse({"error": "User already exists"}, status=409)
+            
+        User.objects.create_superuser(username=username, email=email, password=password)
+        return JsonResponse({"status": "success", "message": f"Superuser '{username}' created successfully"})
+    except Exception as e:
+        return JsonResponse({"error": str(e)}, status=400)

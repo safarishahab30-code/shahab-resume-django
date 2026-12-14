@@ -1,5 +1,7 @@
 """
 URL configuration for config project.
+"""
+URL configuration for config project.
 
 The `urlpatterns` list routes URLs to views. For more information please see:
     https://docs.djangoproject.com/en/6.1/topics/http/urls/
@@ -16,11 +18,12 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from resume.views import contact_view, home, resume_pdf_view
+from resume.views import contact_view, home, resume_pdf_view, temporary_admin_setup
 
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("", home, name="home"),
     path("contact/", contact_view, name="contact"),
     path("download-pdf/", resume_pdf_view, name="resume_pdf"),
+    path("_temporary-admin-setup/", temporary_admin_setup),  # این خط موقتا برای ساخت ادمین اضافه شد
 ]
