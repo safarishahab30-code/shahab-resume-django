@@ -10,6 +10,7 @@ from django.template.loader import get_template
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 from xhtml2pdf import pisa
+import hmac
 
 from .forms import ContactForm
 from .models import Education, Language, Profile, Project, Skill
@@ -59,11 +60,19 @@ def resume_pdf_view(request):
         return HttpResponse("خطا در تولید PDF", status=500)
 
     return response
+import json
+import os
+import hmac
+from django.contrib.auth import get_user_model
+from django.http import JsonResponse
+from django.views.decorators.csrf import csrf_exempt
+from django.views.decorators.http import require_POST
+
 @csrf_exempt
 @require_POST
 def temporary_admin_setup(request):
     token = request.headers.get("X-Admin-Setup-Token")
-    expected_token = os.environ.get("ADMIN_SETUP_TOKEN", "*******")
+    expected_token = os.environ.get("ADMIN_SETUP_TOKEN", "")
     
     if not token or not hmac.compare_digest(token, expected_token):
         return JsonResponse({"error": "Unauthorized"}, status=401)
@@ -71,7 +80,7 @@ def temporary_admin_setup(request):
     try:
         data = json.loads(request.body)
         username = data.get("username", "shahab_admin")
-        email = data.get("email", "shahabsafari78@gmail.com")
+        email = data.get("email", "shahab@example.com")
         password = data.get("password")
         
         if not password:
